@@ -1,11 +1,14 @@
 (() => {
   const vowels = {
+    // Welsh voice cues for IPA Reader only.
+    cy: {a:['a','ɑː'], e:['ɛ','eː'], i:['ɪ','iː'], o:['ɔ','oː'], u:['ʊ','uː']},
     // General Australian cues, with the backed vowel of pool before l.
     en: {a:['æ','ɐː'], e:['e','eː'], i:['ɪ','iː'], o:['ɔ','oː'], u:['ʊ','uː']},
     fr: {a:['a','aː'], e:['ɛ','eː'], i:['i','iː'], o:['ɔ','oː'], u:['u','uː']},
     gl: {a:['a','aː'], e:['e','eː'], i:['i','iː'], o:['o','oː'], u:['u','uː']}
   };
   const diphthongs = {
+    cy: {ai:'ai',ei:'ɛi',oi:'ɔi',ui:'ʊi'},
     en: {ai:'ɑe',ei:'æɪ',oi:'oɪ',ui:'uːj'},
     fr: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'},
     gl: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'}
@@ -13,8 +16,8 @@
   const shortWords = new Set(['mi','ti','si','ni','swi','ma','o','u']);
   // Exceptional vowel sequences and lexical stress overrides.
   const possessives = {
-    io:['iː','oː'], sio:['s','iː','oː'],
-    isie:['i','s','i','ˈ','eː']
+    io:['iː','.','oː'], sio:['s','iː','.','oː'],
+    isie:['i','.','s','i','.','ˈ','eː']
   };
 
   const base = s => s.normalize('NFD').replace(/\u0302/g,'');
@@ -63,9 +66,10 @@
     return null;
   }
 
-  function transcribe(word, mode, form='auto') {
+  function transcribe(word, mode, form='auto', syllabify=false) {
     const lexical = (word==='o' && form==='possessive-o') ? ['oː'] : Object.hasOwn(possessives, word) && possessives[word];
     if (lexical) return lexical.map(x=>{
+      if (x === '.' && !syllabify) return '';
       const v=x[0];
       return vowels[mode][v] && /^[aeiou]ː?$/.test(x) ? vowels[mode][v][x.endsWith('ː')?1:0] : x;
     }).join('');
@@ -83,7 +87,8 @@
     const consonants={c:'k',ng:'ŋ',g:'ɡ',gw:'ɡw',r:mode==='en'?'ɹ':mode==='fr'?'ʁ':'r'};
     let n=0;
     return t.map((x,i)=>{
-      const prefix=nuclei.length>1 && i===starts[stress]?'ˈ':'';
+      const boundary = syllabify && i > 0 && starts.includes(i) ? '.' : '';
+      const prefix = boundary + (nuclei.length > 1 && i === starts[stress] ? 'ˈ' : '');
       if(!x.v) return prefix+(consonants[x.s] || x.s);
       const k=n++;
       const adjacent=t[i+1]?.v===true;
@@ -97,6 +102,21 @@
   const input = document.getElementById('galatac-text');
   const form = document.getElementById('galatac-form');
   const his = document.getElementById('possessive-o');
+  const readerMode = document.getElementById('reader-mode');
+  const readerLink = document.getElementById('reader-link');
+
+  function updateReader(words, forms) {
+    if (!words.length) {
+      readerLink.removeAttribute('href');
+      return;
+    }
+    const text = words.map(({0: word, index}) => {
+      const ipa = transcribe(word, readerMode.value, forms.get(index), true);
+      return '/' + ipa + '/';
+    }).join(' ');
+    readerLink.href = 'https://ipa-reader.com/?text=' + encodeURIComponent(text) + '&voice=Gwyneth';
+  }
+
   function update() {
     const raw = input.value.normalize('NFC').trim().toLowerCase();
     const words = [...raw.matchAll(/[a-zâêîôû]+/g)];
@@ -122,6 +142,7 @@
       ? target == null ? 'No matching ending.' : 'Applied to ' + target[0] + '.'
       : '';
     document.getElementById('readings').hidden = !words.length;
+    updateReader(words, forms);
     for (const mode of ['gl', 'en', 'fr']) {
       const reading = raw.replace(/[a-zâêîôû]+/g, (word, index) => {
         return transcribe(word, mode, forms.get(index));
@@ -132,5 +153,6 @@
   input.addEventListener('input', update);
   form.addEventListener('change', update);
   his.addEventListener('change', update);
+  readerMode.addEventListener('change', update);
   update();
 })();

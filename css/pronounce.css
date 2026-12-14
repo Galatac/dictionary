@@ -34,6 +34,31 @@ summary { margin-bottom: .6rem; }
 }
 output { white-space: pre-wrap; overflow-wrap: anywhere; }
 #ipa-gl { color: var(--indigo); font-size: 1.4rem; }
+.reader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .75rem;
+  font-size: 1rem;
+}
+.reader select, #reader-link {
+  font: inherit;
+  padding: .55rem .8rem;
+  border-radius: 2px;
+  max-width: 100%;
+}
+.reader select {
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--rule-strong);
+}
+#reader-link {
+  text-decoration: none;
+  background: var(--indigo);
+  color: var(--paper);
+}
+#reader-link:hover { background: var(--coral); }
+#reader-note { color: var(--ink-soft); }
 h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
 h3 { margin: .5rem 0; }
 p, ul { margin: .7rem 0; }
