@@ -1,12 +1,12 @@
 main { max-width: 760px; margin: auto; text-align: left; }
-a, summary { color: var(--coral); text-underline-offset: .2em; }
-a:hover, summary:hover { color: var(--indigo); }
+a { color: var(--coral); text-underline-offset: .2em; }
+a:hover { color: var(--indigo); }
 .page-subtitle a { text-decoration: none; }
 .converter { max-width: 540px; margin: auto; }
 label, output { display: block; }
-label, summary, h2, h3 { font-family: var(--serif-display); font-weight: 500; }
+label, h2, h3 { font-family: var(--serif-display); font-weight: 500; }
 label, h2, i, th[scope="row"] { color: var(--indigo); }
-#galatac-text, #galatac-form {
+#galatac-text {
   display: block;
   width: 100%;
   min-width: 0;
@@ -21,9 +21,9 @@ label, h2, i, th[scope="row"] { color: var(--indigo); }
 #galatac-text:focus-visible { border-color: var(--indigo); }
 input { accent-color: var(--coral); }
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
-details, footer { font-size: .95rem; color: var(--ink-soft); }
-summary, select { cursor: pointer; }
-summary { margin-bottom: .6rem; }
+#o-options, footer { font-size: .95rem; color: var(--ink-soft); }
+select { cursor: pointer; }
+#o-options label { cursor: pointer; }
 #readings, article, footer { margin-top: 2rem; border-top: 1px solid var(--rule-strong); }
 #readings label, h3, th[scope="rowgroup"] {
   font: 400 .75rem/1.6 var(--mono);

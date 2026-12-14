@@ -28,19 +28,10 @@
 			<section class="converter" aria-label="IPA converter">
 				<label for="galatac-text">Galatac text</label>
 				<textarea id="galatac-text" rows="2" placeholder="Try mena mi or apisi mi…" spellcheck="false"></textarea>
-				<details>
-					<summary>Pronunciation options</summary>
-					<label for="galatac-form">Word endings</label>
-					<select id="galatac-form">
-						<option value="auto">Automatic</option>
-						<option value="plural">Last word ending in -e as plural</option>
-						<option value="future">Last word ending in -si as future</option>
-						<option value="regular">Ignore plural and future guesses</option>
-					</select>
-					<span id="target" role="status"></span>
+				<div id="o-options" hidden>
 					<label><input type="checkbox" id="possessive-o"> Read every standalone <i>o</i> as “his” [oː]</label>
-					<p>Automatic mode checks whole words ending in <i>-e</i> or <i>-si</i>. Dictionary entries keep their usual pronunciation. Unlisted words are read as plurals or future verbs respectively. Choose an override for names or other exceptions. A circumflex marks a stressed long vowel in this tool only. Use <i>ô</i> for a single “his”.</p>
-				</details>
+					<small>For both readings in one phrase, leave this unchecked and type <i>o</i> for [o] and <i>ô</i> for [oː].</small>
+				</div>
 				<small id="lookup-status" role="status"></small>
 				<div id="readings" hidden>
 					<label for="ipa-gl">Galatac IPA</label>

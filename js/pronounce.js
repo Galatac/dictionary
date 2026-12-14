@@ -55,7 +55,7 @@
       }
       lookupStatus = status;
     } catch {
-      lookupStatus = 'Dictionary unavailable. Use pronunciation options to mark plurals or future verbs.';
+      lookupStatus = 'Dictionary unavailable. Using ordinary pronunciation for word endings.';
     }
     update();
   }
@@ -100,7 +100,7 @@
   }
 
   const input = document.getElementById('galatac-text');
-  const form = document.getElementById('galatac-form');
+  const oOptions = document.getElementById('o-options');
   const his = document.getElementById('possessive-o');
   const readerMode = document.getElementById('reader-mode');
   const readerLink = document.getElementById('reader-link');
@@ -120,16 +120,14 @@
   function update() {
     const raw = input.value.normalize('NFC').trim().toLowerCase();
     const words = [...raw.matchAll(/[a-zâêîôû]+/g)];
-    const override = ['plural', 'future'].includes(form.value);
-    const target = override && words.findLast(([word]) => endingOf(word) === form.value);
+    oOptions.hidden = !words.some(([word]) => word === 'o');
+    if (oOptions.hidden) his.checked = false;
     const forms = new Map();
     let needsLookup = false;
     for (const {0: word, index} of words) {
       if (his.checked && word === 'o') {
         forms.set(index, 'possessive-o');
-      } else if (index === target?.index) {
-        forms.set(index, form.value);
-      } else if (form.value !== 'regular') {
+      } else {
         const ending = endingOf(word);
         if (!ending) continue;
         needsLookup = true;
@@ -138,9 +136,6 @@
     }
     if (needsLookup && !started) loadHeadwords();
     document.getElementById('lookup-status').textContent = needsLookup ? lookupStatus : '';
-    document.getElementById('target').textContent = override && raw
-      ? target == null ? 'No matching ending.' : 'Applied to ' + target[0] + '.'
-      : '';
     document.getElementById('readings').hidden = !words.length;
     updateReader(words, forms);
     for (const mode of ['gl', 'en', 'fr']) {
@@ -151,7 +146,6 @@
     }
   }
   input.addEventListener('input', update);
-  form.addEventListener('change', update);
   his.addEventListener('change', update);
   readerMode.addEventListener('change', update);
   update();

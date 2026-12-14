@@ -133,7 +133,6 @@ body {
   flex-wrap: wrap;
 }
 
-#galatac-form,
 #dictselector {
   font-family: var(--serif-display);
   font-variation-settings: "opsz" 24;
@@ -150,7 +149,6 @@ body {
   min-width: 200px;
 }
 
-#galatac-form:focus-visible,
 #dictselector:focus-visible {
   outline: none;
   border-color: var(--coral);
