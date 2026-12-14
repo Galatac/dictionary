@@ -14,6 +14,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<link rel="stylesheet" href="css/style.css">
 		<link rel="stylesheet" href="css/pronounce.css">
+		<script defer src="js/dictionary-source.js"></script>
+		<script defer src="js/dictionary-loader.js"></script>
 		<script defer src="js/pronounce.js"></script>
 	</head>
 	<body>
@@ -37,12 +39,13 @@
 					</select>
 					<span id="target" role="status"></span>
 					<label><input type="checkbox" id="possessive-o"> Read every standalone <i>o</i> as “his” [oː]</label>
-					<p>Automatic mode recognises the grammar’s example plurals and future verbs. For other forms, choose the ending above. A circumflex marks a stressed long vowel in this tool only. Use <i>ô</i> for a single “his”.</p>
+					<p>Automatic mode checks whole words ending in <i>-e</i> or <i>-si</i>. Dictionary entries keep their usual pronunciation. Unlisted words are read as plurals or future verbs respectively. Choose an override for names or other exceptions. A circumflex marks a stressed long vowel in this tool only. Use <i>ô</i> for a single “his”.</p>
 				</details>
+				<small id="lookup-status" role="status"></small>
 				<div id="readings" hidden>
 					<label for="ipa-gl">Galatac IPA</label>
 					<output id="ipa-gl"></output>
-					<label for="ipa-en">English approximation</label>
+					<label for="ipa-en">Australian English approximation</label>
 					<output id="ipa-en"></output>
 					<label for="ipa-fr">French approximation</label>
 					<output id="ipa-fr"></output>
@@ -76,11 +79,12 @@
 					<tr><th scope="row">isie</th><td>[isiˈeː]</td><td>theirs</td></tr>
 				</tbody></table>
 				<h2>Sound reference</h2>
-				<p>Read the Galatac column for the target sound. The English and French cues are approximate and vary by accent. English examples use a British accent without a final <i>r</i> sound. For long vowels, hold the sound steady. For diphthongs, glide into [j] within the same syllable.</p>
+				<p>The first column gives the Galatac sound. The other columns use General Australian English and French as guides. Keep the same Galatac vowel quality when you lengthen it. For example, start with the final vowel of French <i lang="fr">allez</i> [e] and hold it for [eː].</p>
+				<p>In Australian English, <em>more</em> gives a close match for [oː]. For [uː], try the vowel in <em>pool</em> or hold the vowel in French <i lang="fr">vous</i>. For a Galatac diphthong, glide into [j] within the same syllable.</p>
 				<p><i>C</i> and <i>g</i> stay hard. Pronounce <i>ng</i> as one sound [ŋ], as in <i>king</i>. Aim for a rolled <i>r</i> [r].</p>
 				<p>Before a vowel, initial <i>i</i> sounds like the <i>y</i> in <i>yes</i>, as in <i>iar</i> [jar] “chicken”. The same glide occurs between vowels in <i>caraiat</i> [kaˈraːjat] “lover”. Between a consonant and a vowel, consonantal <i>u</i> is written <i>w</i>, as in <i>agu</i> → <i>agwi</i>.</p>
 				<table>
-				<thead><tr><th scope="col">Galatac</th><th scope="col">English cue</th><th scope="col">French cue</th></tr></thead>
+				<thead><tr><th scope="col">Galatac</th><th scope="col">Australian English cue</th><th scope="col">French cue</th></tr></thead>
 				<tbody>
 					<tr><th colspan="3" scope="rowgroup">Consonants and glides</th></tr>
 					<tr><th scope="row">b [b]</th><td>[b] bat</td><td lang="fr">[b] beau</td></tr>
@@ -104,25 +108,25 @@
 				<tbody>
 					<tr><th colspan="3" scope="rowgroup">Short vowels</th></tr>
 					<tr><th scope="row">a [a]</th><td>[æ] cat</td><td lang="fr">[a] chat</td></tr>
-					<tr><th scope="row">e [e]</th><td>[ɛ] pen</td><td lang="fr">[ɛ] personne</td></tr>
+					<tr><th scope="row">e [e]</th><td>[e] pen</td><td lang="fr">[ɛ] personne</td></tr>
 					<tr><th scope="row">i [i]</th><td>[ɪ] sit</td><td lang="fr">[i] petit</td></tr>
-					<tr><th scope="row">o [o]</th><td>[ɒ] got</td><td lang="fr">[ɔ] pomme</td></tr>
+					<tr><th scope="row">o [o]</th><td>[ɔ] got</td><td lang="fr">[ɔ] <b>co</b>pain</td></tr>
 					<tr><th scope="row">u [u]</th><td>[ʊ] bull</td><td lang="fr">[u] vous</td></tr>
 				</tbody>
 				<tbody>
 					<tr><th colspan="3" scope="rowgroup">Long vowels</th></tr>
-					<tr><th scope="row">a [aː]</th><td>[ɑː] father</td><td lang="fr">[aː] chat</td></tr>
-					<tr><th scope="row">e [eː]</th><td>[eː] start of <em>day</em>, held steady</td><td lang="fr">[eː] allez</td></tr>
-					<tr><th scope="row">i [iː]</th><td>[iː] sweep</td><td lang="fr">[iː] vie</td></tr>
-					<tr><th scope="row">o [oː]</th><td>[ɔː] more (non-rhotic)</td><td lang="fr">[oː] beau</td></tr>
-					<tr><th scope="row">u [uː]</th><td>[uː] pool</td><td lang="fr">[uː] vous</td></tr>
+					<tr><th scope="row">a [aː]</th><td>[ɐː] father</td><td lang="fr">[aː] chat (held)</td></tr>
+					<tr><th scope="row">e [eː]</th><td>[eː] hair</td><td lang="fr">[eː] allez (held)</td></tr>
+					<tr><th scope="row">i [iː]</th><td>[iː] sweep</td><td lang="fr">[iː] vie (held)</td></tr>
+					<tr><th scope="row">o [oː]</th><td>[oː] more</td><td lang="fr">[oː] beau (held)</td></tr>
+					<tr><th scope="row">u [uː]</th><td>[uː] pool</td><td lang="fr">[uː] vous (held)</td></tr>
 				</tbody>
 				<tbody>
 					<tr><th colspan="3" scope="rowgroup">Diphthongs</th></tr>
-					<tr><th scope="row">ai [aːj]</th><td>[aɪ] try</td><td lang="fr">[aːj] paille</td></tr>
-					<tr><th scope="row">ei [eːj]</th><td>[eɪ] day</td><td lang="fr">[eːj] é + [j]</td></tr>
-					<tr><th scope="row">oi [oːj]</th><td>[ɔɪ] boy</td><td lang="fr">[oːj] eau + [j]</td></tr>
-					<tr><th scope="row">ui [uːj]</th><td>[uːj] oo + the y in <em>yes</em></td><td lang="fr">[uːj] ou + [j]</td></tr>
+					<tr><th scope="row">ai [aːj]</th><td>[ɑe] try</td><td lang="fr">[aːj] paille</td></tr>
+					<tr><th scope="row">ei [eːj]</th><td>[æɪ] day</td><td lang="fr">[eːj] é + [j]</td></tr>
+					<tr><th scope="row">oi [oːj]</th><td>[oɪ] boy</td><td lang="fr">[oːj] eau + [j]</td></tr>
+					<tr><th scope="row">ui [uːj]</th><td>[uːj] oo in <em>pool</em> + the y in <em>yes</em></td><td lang="fr">[uːj] ou + [j]</td></tr>
 				</tbody>
 				</table>
 				<footer>
@@ -131,6 +135,9 @@
 					<a href="https://moderngaulish.org/personal-possessive-pronouns-the-article">Pronouns</a> ·
 					<a href="https://moderngaulish.org/verbs">Verbs</a> ·
 					<a href="https://moderngaulish.org/word-formation">Word formation</a>
+					<h3>Australian English vowel guides</h3>
+					<a href="https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/phonetics-and-phonology/transcription/phonemic-broad-transcription-of-australian-english">Macquarie University vowel chart</a> ·
+					<a href="https://doi.org/10.1017/S0025100307003192">Cox and Palethorpe, <cite>Australian English</cite></a>
 				</footer>
 			</article>
 		</main>

@@ -95,34 +95,23 @@ $(document).ready(function() {
 	loadDict(language, false);
 });
 
-function loadDict(lang, history) {
+async function loadDict(lang, history) {
 	language = lang;
-	// Just pull from published google sheet
-	Papa.parse("https://docs.google.com/spreadsheets/d/e/2PACX-1vTsRfDsnEPJ_R1HauI5vFNKd5ukedNLAZm51gVIPXPPkK9mq432BgxIPEmIhbWDLEMEu5u97QfFuoFo/pub?gid=1340253820&single=true&output=tsv", {
-		download: true,
-		header: false,
-		skipEmptyLines: true,
-		delimiter: "\t",
-		// Source/Notes cells contain literal " characters. Papa's default
-		// quoteChar is ", so a cell starting with " makes it consume rows
-		// until a closing quote, silently dropping entries (e.g. "rodi").
-		// Point quoteChar at a char that never occurs to disable quoting.
-		quoteChar: "\u0000",
-		complete: function(results) {
-			dictionary = results.data.slice(1);
+	try {
+		const {rows, status} = await loadDictionary();
+		dictionary = rows;
+		if (status) $("#info").text(status);
+	} catch {
+		$("#info").text("Dictionary unavailable. Reload to try again.");
+		return;
+	}
 
-			if(history)
-				pushHistory();
-
-			$(".natlang").text(languages[language][1]);
-			$(".natlang_lower").text(languages[language][0]);
-			$("#dictselector").val(language);
-
-			localStorage.setItem("language", language);
-
-			doSearch(false);
-		}
-	});
+	if (history) pushHistory();
+	$(".natlang").text(languages[language][1]);
+	$(".natlang_lower").text(languages[language][0]);
+	$("#dictselector").val(language);
+	localStorage.setItem("language", language);
+	doSearch(false);
 }
 
 function pushHistory() {
@@ -156,7 +145,7 @@ function doSearch(history) {
 	const query_raw = $("#searchfield").val();
 	const query = query_raw.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\*/g, ".*?");
 
-	if(query.length > 0) {
+	if(query.length > 0 && dictionary) {
 		re = new RegExp("(^|\\P{L})" + query + "($|\\P{L})", "ui");
 
 		const results = [[], []]

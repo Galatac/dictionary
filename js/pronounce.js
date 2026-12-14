@@ -1,11 +1,12 @@
 (() => {
   const vowels = {
-    en: {a:['æ','ɑː'], e:['ɛ','eː'], i:['ɪ','iː'], o:['ɒ','ɔː'], u:['ʊ','uː']},
+    // General Australian cues, with the backed vowel of pool before l.
+    en: {a:['æ','ɐː'], e:['e','eː'], i:['ɪ','iː'], o:['ɔ','oː'], u:['ʊ','uː']},
     fr: {a:['a','aː'], e:['ɛ','eː'], i:['i','iː'], o:['ɔ','oː'], u:['u','uː']},
     gl: {a:['a','aː'], e:['e','eː'], i:['i','iː'], o:['o','oː'], u:['u','uː']}
   };
   const diphthongs = {
-    en: {ai:'aɪ',ei:'eɪ',oi:'ɔɪ',ui:'uːj'},
+    en: {ai:'ɑe',ei:'æɪ',oi:'oɪ',ui:'uːj'},
     fr: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'},
     gl: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'}
   };
@@ -35,8 +36,33 @@
   }
   // Final stress beyond ice and ici is inferred by analogy for possessives.
   const finalStressWords = new Set(['imi','iti','ice','isi','ici','ini','iswi','ate']);
-  const futureExamples = new Set(['apisi','lingsi','delgesi','retisi','carasi','anwisi','avosi']);
-  const pluralExamples = new Set(['prene','carane']);
+  let headwords;
+  let lookupStatus = '';
+  let started = false;
+
+  async function loadHeadwords() {
+    started = true;
+    lookupStatus = 'Checking word endings. Showing ordinary pronunciation until the dictionary loads.';
+    try {
+      const {rows, status} = await loadDictionary();
+      headwords = new Set();
+      for (const [entry] of rows) {
+        const word = entry.trim().normalize('NFC').toLowerCase();
+        if (endingOf(word)) headwords.add(word);
+      }
+      lookupStatus = status;
+    } catch {
+      lookupStatus = 'Dictionary unavailable. Use pronunciation options to mark plurals or future verbs.';
+    }
+    update();
+  }
+
+  function endingOf(word) {
+    if (word.length > 2 && word.endsWith('si')) return 'future';
+    if (word.length > 1 && word.endsWith('e')) return 'plural';
+    return null;
+  }
+
   function transcribe(word, mode, form='auto') {
     const lexical = (word==='o' && form==='possessive-o') ? ['oː'] : Object.hasOwn(possessives, word) && possessives[word];
     if (lexical) return lexical.map(x=>{
@@ -47,8 +73,8 @@
     t.forEach((x,i)=>{if(x.v)nuclei.push(i);});
     if (!nuclei.length) return word;
     const marked=nuclei.findIndex(i=>t[i].marked);
-    const future=(form==='future' || (form!=='regular' && futureExamples.has(word))) && word.length > 2 && word.endsWith('si');
-    const plural=(form==='plural' || (form!=='regular' && pluralExamples.has(word))) && word.length > 1 && word.endsWith('e');
+    const future = form === 'future';
+    const plural = form === 'plural';
     const stress=marked>=0?marked:(future || finalStressWords.has(word))?nuclei.length-1:Math.max(0,nuclei.length-2);
     // Syllabify with the final intervocalic consonant as the next onset.
     // gw is a two-consonant cluster but remains together as an onset.
@@ -74,17 +100,31 @@
   function update() {
     const raw = input.value.normalize('NFC').trim().toLowerCase();
     const words = [...raw.matchAll(/[a-zâêîôû]+/g)];
-    const ending = form.value === 'future' ? /.+si$/ : /.+e$/;
-    const target = words.findLast(([word]) => ending.test(word));
     const override = ['plural', 'future'].includes(form.value);
+    const target = override && words.findLast(([word]) => endingOf(word) === form.value);
+    const forms = new Map();
+    let needsLookup = false;
+    for (const {0: word, index} of words) {
+      if (his.checked && word === 'o') {
+        forms.set(index, 'possessive-o');
+      } else if (index === target?.index) {
+        forms.set(index, form.value);
+      } else if (form.value !== 'regular') {
+        const ending = endingOf(word);
+        if (!ending) continue;
+        needsLookup = true;
+        if (headwords && !headwords.has(base(word))) forms.set(index, ending);
+      }
+    }
+    if (needsLookup && !started) loadHeadwords();
+    document.getElementById('lookup-status').textContent = needsLookup ? lookupStatus : '';
     document.getElementById('target').textContent = override && raw
       ? target == null ? 'No matching ending.' : 'Applied to ' + target[0] + '.'
       : '';
     document.getElementById('readings').hidden = !words.length;
     for (const mode of ['gl', 'en', 'fr']) {
       const reading = raw.replace(/[a-zâêîôû]+/g, (word, index) => {
-        if (his.checked && word === 'o') return transcribe(word, mode, 'possessive-o');
-        return transcribe(word, mode, override && index !== target?.index ? 'auto' : form.value);
+        return transcribe(word, mode, forms.get(index));
       });
       document.getElementById('ipa-' + mode).textContent = words.length ? '[' + reading + ']' : '';
     }
