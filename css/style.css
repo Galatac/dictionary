@@ -133,6 +133,7 @@ body {
   flex-wrap: wrap;
 }
 
+#galatac-form,
 #dictselector {
   font-family: var(--serif-display);
   font-variation-settings: "opsz" 24;
@@ -149,12 +150,14 @@ body {
   min-width: 200px;
 }
 
+#galatac-form:focus-visible,
 #dictselector:focus-visible {
   outline: none;
   border-color: var(--coral);
   box-shadow: 0 0 0 2px var(--coral);
 }
 
+#galatac-text,
 #searchfield {
   flex: 1;
   min-width: 200px;
@@ -169,11 +172,13 @@ body {
   border-radius: 2px 0 0 2px;
 }
 
+#galatac-text::placeholder,
 #searchfield::placeholder {
   color: var(--ink-faint);
   font-style: italic;
 }
 
+#galatac-text:focus-visible,
 #searchfield:focus-visible {
   outline: none;
   border-color: var(--indigo);

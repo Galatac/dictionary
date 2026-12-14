@@ -1,0 +1,60 @@
+main { max-width: 760px; margin: auto; text-align: left; }
+a, summary { color: var(--coral); text-underline-offset: .2em; }
+a:hover, summary:hover { color: var(--indigo); }
+.page-subtitle a { text-decoration: none; }
+.converter { max-width: 540px; margin: auto; }
+label, output { display: block; }
+label, summary, h2, h3 { font-family: var(--serif-display); font-weight: 500; }
+label, h2, i, th[scope="row"] { color: var(--indigo); }
+#galatac-text, #galatac-form {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: .4rem 0 .7rem;
+}
+#galatac-text {
+  resize: vertical;
+  line-height: 1.5;
+  border-right: 1px solid var(--rule-strong);
+  border-radius: 2px;
+}
+#galatac-text:focus-visible { border-color: var(--indigo); }
+input { accent-color: var(--coral); }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+details, footer { font-size: .95rem; color: var(--ink-soft); }
+summary, select { cursor: pointer; }
+summary { margin-bottom: .6rem; }
+#readings, article, footer { margin-top: 2rem; border-top: 1px solid var(--rule-strong); }
+#readings label, h3, th[scope="rowgroup"] {
+  font: 400 .75rem/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--coral);
+  padding-top: 1.2rem;
+}
+output { white-space: pre-wrap; overflow-wrap: anywhere; }
+#ipa-gl { color: var(--indigo); font-size: 1.4rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
+h3 { margin: .5rem 0; }
+p, ul { margin: .7rem 0; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: .5rem; }
+li::marker { color: var(--coral); }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  border-block: 1px solid var(--rule-strong);
+}
+tr { border-bottom: 1px solid var(--rule); }
+th, td { padding: .55rem .8rem; vertical-align: top; }
+th { font-weight: 500; }
+thead th { font-family: var(--serif-display); font-style: italic; color: var(--ink); }
+tbody tr:hover { background: var(--paper-warm); }
+@media (max-width: 480px) {
+  th, td { padding: .45rem .25rem; overflow-wrap: anywhere; }
+  table { table-layout: fixed; }
+  th:first-child:not([colspan]) { width: 27%; }
+}

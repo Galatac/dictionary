@@ -2,210 +2,137 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<title>Galatac Dictionary</title>
-		<meta name="description" content="A searchable dictionary for Galatac, the reborn Gaulish language.">
-		<meta property="og:title" content="Galatac Dictionary">
+		<title>Pronunciation · Galatac Dictionary</title>
+		<meta name="description" content="Transcribe Modern Gaulish words in IPA and explore stress, vowel length and spelling.">
+		<meta property="og:title" content="Galatac Pronunciation">
 		<meta property="og:site_name" content="Galatac Dictionary">
 		<meta property="og:type" content="website">
-		<meta property="og:description" content="A searchable dictionary for Galatac, the reborn Gaulish language.">
-		<meta property="og:url" content="https://galatac.github.io/dictionary/">
+		<meta property="og:description" content="Transcribe Modern Gaulish words in IPA and explore stress, vowel length and spelling.">
+		<meta property="og:url" content="https://galatac.github.io/dictionary/pronounce.html">
 		<meta property="og:image" content="https://galatac.github.io/galatac-coin.png">
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-		<script src="js/dict.js"></script>
-
-		<link rel="stylesheet" href="css/style.css">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css" integrity="sha512-UuQ/zJlbMVAw/UU8vVBhnI4op+/tFOpQZVT+FormmIEhRSCnJWyHiBbEVgM4Uztsht41f3FzVWgLuwzUqOObKw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css" integrity="sha512-Hp+WwK4QdKZk9/W0ViDvLunYjFrGJmNDt6sCflZNkjgvNq9mY+0tMbd6tWMiAlcf1OQyqL4gn2rYp7UsfssZPA==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/pronounce.css">
+		<script defer src="js/pronounce.js"></script>
 	</head>
-
-    
-<h1>Galatac Pronunciation</h1>
-<label for="galatac-text">Galatac text</label>
-<textarea id="galatac-text" rows="3" placeholder="Enter Galatac text…"></textarea>
-<p><label for="galatac-form">Final word interpretation:</label> <select id="galatac-form"><option value="auto">Automatic</option><option value="plural">Plural -e</option><option value="future">Future -si</option><option value="possessive-o">Possessive o (his; all occurrences)</option></select></p>
-<p><strong>English equivalent</strong><br><output id="ipa-en"></output></p>
-<p><small>English long e [eː] follows the traditional pane–pain distinction: <em>pane</em> [peːn], <em>pain</em> [peɪn]. English <em>ui</em> [uːj] approximates American <em>buoy</em> [ˈbuː.i], joined into one syllable.</small></p>
-<p><strong>French equivalent</strong><br><output id="ipa-fr"></output></p>
-<p><strong>True Galatac</strong><br><output id="ipa-gl"></output></p>
-<h2>Pronunciation reference</h2>
-<table>
-  <thead><tr><th scope="col">Galatac</th><th scope="col">English IPA</th><th scope="col">English example</th><th scope="col">French IPA</th><th scope="col">French example</th></tr></thead>
-<tbody>
-<tr><th colspan="5" scope="rowgroup">Consonants</th></tr>
-<tr><th scope="row">b [b]</th><td>[b]</td><td>bat</td><td>[b]</td><td>beau</td></tr>
-<tr><th scope="row">c [k]</th><td>[k]</td><td>cat</td><td>[k]</td><td>carré</td></tr>
-<tr><th scope="row">d [d]</th><td>[d]</td><td>down</td><td>[d]</td><td>debout</td></tr>
-<tr><th scope="row">f [f]</th><td>[f]</td><td>finish</td><td>[f]</td><td>fini</td></tr>
-<tr><th scope="row">g [ɡ]</th><td>[ɡ]</td><td>go</td><td>[ɡ]</td><td>gare</td></tr>
-<tr><th scope="row">gw [ɡw]</th><td>[ɡw]</td><td>Guevara</td><td>[ɡw]</td><td>Guatemala</td></tr>
-<tr><th scope="row">l [l]</th><td>[l]</td><td>let</td><td>[l]</td><td>livre</td></tr>
-<tr><th scope="row">m [m]</th><td>[m]</td><td>my</td><td>[m]</td><td>mon</td></tr>
-<tr><th scope="row">n [n]</th><td>[n]</td><td>no</td><td>[n]</td><td>non</td></tr>
-<tr><th scope="row">ng [ŋ]</th><td>[ŋ]</td><td>king</td><td>[ŋ]</td><td>camping</td></tr>
-<tr><th scope="row">p [p]</th><td>[p]</td><td>spin</td><td>[p]</td><td>pomme</td></tr>
-<tr><th scope="row">r [r]</th><td>[ɹ]</td><td>red</td><td>[ʁ]</td><td>rue</td></tr>
-<tr><th scope="row">s [s]</th><td>[s]</td><td>so</td><td>[s]</td><td>souvent</td></tr>
-<tr><th scope="row">t [t]</th><td>[t]</td><td>stop</td><td>[t]</td><td>terre</td></tr>
-<tr><th scope="row">v [v]</th><td>[v]</td><td>very</td><td>[v]</td><td>vrai</td></tr>
-<tr><th scope="row">w [w]</th><td>[w]</td><td>water</td><td>[w]</td><td>oui</td></tr>
-</tbody>
-<tbody>
-<tr><th colspan="5" scope="rowgroup">Semivowels</th></tr>
-<tr><th scope="row">i [j]</th><td>[j]</td><td>you</td><td>[j]</td><td>voyou</td></tr>
-<tr><th scope="row">w [w]</th><td>[w]</td><td>water</td><td>[w]</td><td>oui</td></tr>
-<tr><th colspan="5" scope="rowgroup">Short vowels</th></tr>
-<tr><th scope="row">a [a]</th><td>[æ]</td><td>cat</td><td>[a]</td><td>chat</td></tr>
-<tr><th scope="row">e [e]</th><td>[ɛ]</td><td>pen</td><td>[ɛ]</td><td>personne</td></tr>
-<tr><th scope="row">i [i]</th><td>[ɪ]</td><td>sit</td><td>[i]</td><td>petit</td></tr>
-<tr><th scope="row">o [o]</th><td>[ɒ]</td><td>got</td><td>[ɔ]</td><td>pomme</td></tr>
-<tr><th scope="row">u [u]</th><td>[ʊ]</td><td>bull</td><td>[u]</td><td>vous</td></tr>
-</tbody>
-<tbody>
-<tr><th colspan="5" scope="rowgroup">Long vowels</th></tr>
-<tr><th scope="row">â [aː]</th><td>[ɑː]</td><td>father</td><td>[aː]</td><td>chat (lengthened)</td></tr>
-<tr><th scope="row">ê [eː]</th><td>[eː]</td><td>pane (traditional dialect)</td><td>[eː]</td><td>allez (lengthened)</td></tr>
-<tr><th scope="row">î [iː]</th><td>[iː]</td><td>sweep</td><td>[iː]</td><td>vie (lengthened)</td></tr>
-<tr><th scope="row">ô [oː]</th><td>[ɔː]</td><td>more (non-rhotic)</td><td>[oː]</td><td>beau (lengthened)</td></tr>
-<tr><th scope="row">û [uː]</th><td>[uː]</td><td>pool</td><td>[uː]</td><td>vous (lengthened)</td></tr>
-</tbody>
-<tbody>
-<tr><th colspan="5" scope="rowgroup">Diphthongs</th></tr>
-<tr><th scope="row">ai [aːj]</th><td>[aɪ]</td><td>try</td><td>[aːj]</td><td>paille (lengthened)</td></tr>
-<tr><th scope="row">ei [eːj]</th><td>[eɪ]</td><td>pain</td><td>[eːj]</td><td>é + y glide</td></tr>
-<tr><th scope="row">oi [oːj]</th><td>[ɔɪ]</td><td>boy</td><td>[oːj]</td><td>eau + y glide</td></tr>
-<tr><th scope="row">ui [uːj]</th><td>[uːj]</td><td>buoy (American; joined)</td><td>[uːj]</td><td>brouillard (approximate)</td></tr>
-</tbody>
-</table>
-<p><small>Examples are approximations. English uses non-rhotic British vowel references unless otherwise noted; French long vowels should be held longer than their usual duration. Circumflexes in this table indicate vowel length, including length that may be predictable without a written circumflex. True Galatac r is trilled; ng is the velar nasal as in king.</small></p>
-<h2>Stress and vowel length</h2>
-<p>Primary stress (ˈ) normally falls on the penultimate syllable. An open syllable ends in a vowel; a closed syllable ends in a consonant. A consonant cluster contains more than one consonant.</p>
-<ol>
-<li>Stressed open monosyllables have long vowels (gni, cro); closed monosyllables have short vowels (men, gar).</li>
-<li>A stressed vowel lengthens before an open syllable when no consonant cluster intervenes (mena, gara). A cluster prevents this lengthening (antu, carni).</li>
-<li>A stressed vowel lengthens before another vowel (caniat, dinean, ateviu).</li>
-<li>The diphthongs ai, ei, oi and ui are always long, irrespective of stress or syllable structure (ambai, broi, teidugilan, luitiat).</li>
-<li>All other vowels are short unless an exception applies.</li>
-</ol>
-<h3>Exceptions</h3>
-<table>
-<thead><tr><th>Word or ending</th><th>Galatac IPA</th><th>Meaning or rule</th></tr></thead>
-<tbody>
-<tr><td>mi</td><td>[mi]</td><td>I</td></tr>
-<tr><td>ti</td><td>[ti]</td><td>You (singular)</td></tr>
-<tr><td>si</td><td>[si]</td><td>She (explicitly short in the personal pronoun section)</td></tr>
-<tr><td>ni</td><td>[ni]</td><td>We</td></tr>
-<tr><td>swi</td><td>[swi]</td><td>You (plural)</td></tr>
-<tr><td>ma</td><td>[ma]</td><td>If</td></tr>
-<tr><td>o</td><td>[o]</td><td>That, which, who (non-referential conjunction)</td></tr>
-<tr><td>u</td><td>[u]</td><td>Of (genitive particle)</td></tr>
-<tr><td>Plural -e</td><td>[e]</td><td>Does not count as an open syllable for lengthening the preceding vowel: pren → prene; caran → carane.</td></tr>
-<tr><td>Future -si</td><td>[ˈsiː]</td><td>Receives stress and has a long vowel.</td></tr>
-</tbody></table>
-<p>The listed short function words remain short despite being open monosyllables. The converter applies these automatically. For ambiguous plurals, future forms, select the interpretation of the final word above. The possessive-o option applies to all occurrences of o; alternatively, write ô for individual possessive occurrences. The default reading of o is the short conjunction.</p>
-<h3>Final-stress exceptions: postposed possessives</h3>
-<table><thead><tr><th>Galatac</th><th>Galatac IPA</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>imi</td><td>[iˈmiː]</td><td>mine</td></tr>
-<tr><td>iti</td><td>[iˈtiː]</td><td>yours</td></tr>
-<tr><td>ice</td><td>[iˈkeː]</td><td>his</td></tr>
-<tr><td>isi</td><td>[iˈsiː]</td><td>hers</td></tr>
-<tr><td>ici</td><td>[iˈkiː]</td><td>its</td></tr>
-<tr><td>ini</td><td>[iˈniː]</td><td>ours</td></tr>
-<tr><td>iswi</td><td>[iˈswiː]</td><td>yours (pl.)</td></tr>
-<tr><td>isie</td><td>[isiˈeː]</td><td>theirs</td></tr>
-</tbody></table>
-<p>All postposed possessives receive final-syllable stress; their final vowels lengthen under the regular stressed open syllable rule. The word ate also exceptionally has final stress and a long final vowel [aˈteː].</p>
-<p>Special vowel sequences: io [iːoː] and sio [siːoː] retain two long vowels rather than a semivocalic i (sio by analogy with io).</p>
-<p>References: <a href="https://moderngaulish.org/personal-possessive-pronouns-the-article">Personal and possessive pronouns</a>; <a href="https://moderngaulish.org/word-formation">Word formation</a>.</p>
-<h3>Semivowels and spelling</h3>
-<p>Initial i before a vowel and intervocalic i represent [j] (iar, caraiat). Consonantal u is written w after a consonant and before a vowel (agu → agwi; aidu → aidwi). There are no doubled consonants in standard Galatac. Vowel length is normally unmarked; this tool also accepts circumflexes as explicit length and stress overrides.</p>
-<p>The source gives caraiat with a long vowel before intervocalic [j]; the converter preserves that documented pronunciation. Stress is lexical rather than sentence-level.</p>
-<p>References: <a href="https://moderngaulish.org/orthography-phonology-sound-changes">Modern Gaulish: Orthography, Phonology and Sound Changes</a>; <a href="https://www.academia.edu/145489724/Galatac_the_Modern_Gaulish_Language_Full_Definitive_Grammar_Revised_and_Updated_2026_">2026 Galatac grammar</a>, sections 2 and 10.</p>
-<script>
-(() => {
-  const vowels = {
-    en: {a:['æ','ɑː'], e:['ɛ','eː'], i:['ɪ','iː'], o:['ɒ','ɔː'], u:['ʊ','uː']},
-    fr: {a:['a','aː'], e:['ɛ','eː'], i:['i','iː'], o:['ɔ','oː'], u:['u','uː']},
-    gl: {a:['a','aː'], e:['e','eː'], i:['i','iː'], o:['o','oː'], u:['u','uː']}
-  };
-  const diphthongs = {
-    en: {ai:'aɪ',ei:'eɪ',oi:'ɔɪ',ui:'uːj'},
-    fr: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'},
-    gl: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'}
-  };
-  const shortWords = new Set(['mi','ti','si','ni','swi','ma','o','u']);
-  // Exceptional vowel sequences and lexical stress overrides.
-  const possessives = {
-    io:['iː','oː'], sio:['s','iː','oː'],
-    isie:['i','s','i','ˈ','eː']
-  };
-  
-  const base = s => s.normalize('NFD').replace(/\u0302/g,'');
-  const isVowel = s => /^[aeiou]$/.test(base(s));
-  function tokenize(word) {
-    const chars = word.match(/ng|gw|[a-zâêîôû]/g) || [];
-    const tokens = [];
-    for (let i=0; i<chars.length; i++) {
-      const c=chars[i], next=chars[i+1] || '', prev=chars[i-1] || '';
-      if (c==='i' && isVowel(next) && (!prev || isVowel(prev))) {
-        tokens.push({s:'j',v:false});
-      } else if (isVowel(c)) {
-        if (/^[aeou]$/.test(base(c)) && next==='i' && !isVowel(chars[i+2] || '')) {
-          tokens.push({s:base(c)+'i',v:true,d:true,marked:c!==base(c)}); i++;
-        } else tokens.push({s:base(c),v:true,marked:c!==base(c)});
-      } else tokens.push({s:c,v:false});
-    }
-    return tokens;
-  }
-  const finalStressWords = new Set(['imi','iti','ice','isi','ici','ini','iswi','ate']);
-  const futureExamples = new Set(['apisi','lingsi','delgesi','retisi','carasi','anwisi','avosi']);
-  const pluralExamples = new Set(['prene','carane']);
-  function transcribe(word, mode, form='auto') {
-    const lexical = (word==='o' && form==='possessive-o') ? ['oː'] : possessives[word];
-    if (lexical) return lexical.map(x=>{
-      const v=x[0];
-      return vowels[mode][v] && /^[aeiou]ː?$/.test(x) ? vowels[mode][v][x.endsWith('ː')?1:0] : x;
-    }).join('');
-    const t=tokenize(word), nuclei=[];
-    t.forEach((x,i)=>{if(x.v)nuclei.push(i);});
-    if (!nuclei.length) return word;
-    const marked=nuclei.findIndex(i=>t[i].marked);
-    const future=(form==='future' || (form==='auto' && futureExamples.has(word))) && word.endsWith('si');
-    const plural=(form==='plural' || (form==='auto' && pluralExamples.has(word))) && word.endsWith('e');
-    const stress=marked>=0?marked:(future || finalStressWords.has(word))?nuclei.length-1:Math.max(0,nuclei.length-2);
-    // Syllabify with the final intervocalic consonant as the next onset.
-    // gw is a two-consonant cluster but remains together as an onset.
-    const starts=nuclei.map((i,n)=>n===0?0:Math.max(nuclei[n-1]+1,i-(t[i-1]?.v?0:(word==='iswi' && n===1?2:1))));
-    const open=nuclei.map((i,n)=>n===nuclei.length-1 ? i===t.length-1 && !plural : nuclei[n+1]-i<=2 && t[i+1]?.s!=='gw');
-    const consonants={c:'k',ng:'ŋ',g:'ɡ',gw:'ɡw',r:mode==='en'?'ɹ':mode==='fr'?'ʁ':'r'};
-    let n=0;
-    return t.map((x,i)=>{
-      const prefix=nuclei.length>1 && i===starts[stress]?'ˈ':'';
-      if(!x.v) return prefix+(consonants[x.s] || x.s);
-      const k=n++;
-      const adjacent=t[i+1]?.v===true;
-      const long=x.marked || x.d || (future && k===stress) || (form==='possessive-o' && word==='o') || (word==='caraiat' && k===stress) || (!shortWords.has(word) && k===stress && (adjacent || (open[k] && (k===nuclei.length-1 || open[k+1]))));
-      return prefix+(x.d?diphthongs[mode][x.s]:vowels[mode][x.s][long?1:0]);
-    }).join('');
-  }
-  const input=document.getElementById('galatac-text');
-  function update(){
-    for(const mode of ['en','fr','gl']){
-      const raw=input.value.normalize('NFC').toLowerCase();
-      const words=[...raw.matchAll(/[a-zâêîôû]+/g)];
-      const last=words.at(-1)?.index;
-      const text=raw.replace(/[a-zâêîôû]+/g,(w,index)=>transcribe(w,mode,document.getElementById('galatac-form').value==='possessive-o'?'possessive-o':index===last?document.getElementById('galatac-form').value:'auto'));
-      document.getElementById('ipa-'+mode).textContent=text.trim()?'/'+text+'/':'';
-    }
-  }
-  input.addEventListener('input',update);
-  document.getElementById('galatac-form').addEventListener('change',update);
-  update();
-})();
-</script>
-
+	<body>
+		<header>
+			<a href="https://galatac.github.io" id="logo_link"><img src="https://galatac.github.io/galatac-coin.png" id="logo" alt="Galatac home"></a>
+			<h1 class="page-title">Galatac Pronunciation</h1>
+			<p class="page-subtitle"><a href="./">← Dictionary search</a></p>
+		</header>
+		<main>
+			<section class="converter" aria-label="IPA converter">
+				<label for="galatac-text">Galatac text</label>
+				<textarea id="galatac-text" rows="2" placeholder="Try mena mi or apisi mi…" spellcheck="false"></textarea>
+				<details>
+					<summary>Pronunciation options</summary>
+					<label for="galatac-form">Word endings</label>
+					<select id="galatac-form">
+						<option value="auto">Automatic</option>
+						<option value="plural">Last word ending in -e as plural</option>
+						<option value="future">Last word ending in -si as future</option>
+						<option value="regular">Ignore plural and future guesses</option>
+					</select>
+					<span id="target" role="status"></span>
+					<label><input type="checkbox" id="possessive-o"> Read every standalone <i>o</i> as “his” [oː]</label>
+					<p>Automatic mode recognises the grammar’s example plurals and future verbs. For other forms, choose the ending above. A circumflex marks a stressed long vowel in this tool only. Use <i>ô</i> for a single “his”.</p>
+				</details>
+				<div id="readings" hidden>
+					<label for="ipa-gl">Galatac IPA</label>
+					<output id="ipa-gl"></output>
+					<label for="ipa-en">English approximation</label>
+					<output id="ipa-en"></output>
+					<label for="ipa-fr">French approximation</label>
+					<output id="ipa-fr"></output>
+				</div>
+				<noscript>Enable JavaScript for live transcription. The guide below works without it.</noscript>
+			</section>
+			<article>
+				<h2>Stress and vowel length</h2>
+				<p>In <i>mena mi</i> [ˈmeːna mi] “I think”, <b>ˈ</b> comes before the stressed syllable and <b>ː</b> means hold the preceding sound longer. Stress normally falls on the second-to-last syllable. Galatac spelling leaves length unmarked.</p>
+				<ul>
+					<li><b>One syllable.</b> A final vowel is long in <i>gni</i> [ɡniː] “to know”. A consonant closes the syllable in <i>men</i> [men] “to think”, keeping the vowel short.</li>
+					<li><b>More than one syllable.</b> A stressed vowel lengthens before a syllable ending in a vowel, as in <i>mena</i>. A consonant cluster blocks this in <i>antu</i> [ˈantu] “end”. A closed final syllable also keeps the vowel short in <i>caran</i> [ˈkaran] “friend”.</li>
+					<li><b>Adjacent vowels.</b> Hold the stressed vowel before another vowel, as in <i>caniat</i> [kaˈniːat] “singer”. The four diphthongs below are long even without stress, as in <i>ambai</i> [ˈambaːj] “to delegate”.</li>
+				</ul>
+				<h3>Endings and exceptions</h3>
+				<p>Plural <i>-e</i> doesn’t lengthen the preceding vowel. Compare <i>pren</i> [pren] “tree” and <i>prene</i> [ˈprene] “trees”. Stress still moves in <i>carane</i> [kaˈrane] “friends”.</p>
+				<p>Future <i>-si</i> takes stress and a long vowel, as in <i>apisi mi</i> [apiˈsiː mi] “I will see”. The word <i>ate</i> [aˈteː] “again” also has final stress.</p>
+				<p>Keep <i>mi, ti, si, ni, swi</i> and <i>ma</i> “if” short. The particle <i>u</i> “of” and conjunction <i>o</i> “that, which, who” are short too. Possessive <i>o</i> “his” is long.</p>
+				<h3>Possessives</h3>
+				<p>Before a noun, hold the vowels in <i>mo, to, o, so, io, no, swo, sio</i>. The grammar gives <i>io</i> “its” as [iːoː]. The converter treats <i>sio</i> “their” the same way by analogy.</p>
+				<p>After a noun, the grammar marks final stress in <i>ice</i> [iˈkeː] “his” and <i>ici</i> [iˈkiː] “its”. The other readings below follow that pattern by analogy.</p>
+				<table>
+				<thead><tr><th>Galatac</th><th>Galatac IPA</th><th>Meaning</th></tr></thead><tbody>
+					<tr><th scope="row">imi</th><td>[iˈmiː]</td><td>mine</td></tr>
+					<tr><th scope="row">iti</th><td>[iˈtiː]</td><td>yours (singular)</td></tr>
+					<tr><th scope="row">ice</th><td>[iˈkeː]</td><td>his</td></tr>
+					<tr><th scope="row">isi</th><td>[iˈsiː]</td><td>hers</td></tr>
+					<tr><th scope="row">ici</th><td>[iˈkiː]</td><td>its</td></tr>
+					<tr><th scope="row">ini</th><td>[iˈniː]</td><td>ours</td></tr>
+					<tr><th scope="row">iswi</th><td>[iˈswiː]</td><td>yours (plural)</td></tr>
+					<tr><th scope="row">isie</th><td>[isiˈeː]</td><td>theirs</td></tr>
+				</tbody></table>
+				<h2>Sound reference</h2>
+				<p>Read the Galatac column for the target sound. The English and French cues are approximate and vary by accent. English examples use a British accent without a final <i>r</i> sound. For long vowels, hold the sound steady. For diphthongs, glide into [j] within the same syllable.</p>
+				<p><i>C</i> and <i>g</i> stay hard. Pronounce <i>ng</i> as one sound [ŋ], as in <i>king</i>. Aim for a rolled <i>r</i> [r].</p>
+				<p>Before a vowel, initial <i>i</i> sounds like the <i>y</i> in <i>yes</i>, as in <i>iar</i> [jar] “chicken”. The same glide occurs between vowels in <i>caraiat</i> [kaˈraːjat] “lover”. Between a consonant and a vowel, consonantal <i>u</i> is written <i>w</i>, as in <i>agu</i> → <i>agwi</i>.</p>
+				<table>
+				<thead><tr><th scope="col">Galatac</th><th scope="col">English cue</th><th scope="col">French cue</th></tr></thead>
+				<tbody>
+					<tr><th colspan="3" scope="rowgroup">Consonants and glides</th></tr>
+					<tr><th scope="row">b [b]</th><td>[b] bat</td><td lang="fr">[b] beau</td></tr>
+					<tr><th scope="row">c [k]</th><td>[k] cat</td><td lang="fr">[k] carré</td></tr>
+					<tr><th scope="row">d [d]</th><td>[d] down</td><td lang="fr">[d] debout</td></tr>
+					<tr><th scope="row">f [f]</th><td>[f] finish</td><td lang="fr">[f] fini</td></tr>
+					<tr><th scope="row">g [ɡ]</th><td>[ɡ] go</td><td lang="fr">[ɡ] gare</td></tr>
+					<tr><th scope="row">gw [ɡw]</th><td>[ɡw] Gwen</td><td lang="fr">[ɡw] Guadeloupe</td></tr>
+					<tr><th scope="row">l [l]</th><td>[l] let</td><td lang="fr">[l] livre</td></tr>
+					<tr><th scope="row">m [m]</th><td>[m] my</td><td lang="fr">[m] mon</td></tr>
+					<tr><th scope="row">n [n]</th><td>[n] no</td><td lang="fr">[n] non</td></tr>
+					<tr><th scope="row">ng [ŋ]</th><td>[ŋ] king</td><td lang="fr">[ŋ] camping</td></tr>
+					<tr><th scope="row">p [p]</th><td>[p] spin</td><td lang="fr">[p] pomme</td></tr>
+					<tr><th scope="row">r [r]</th><td>[ɹ] red</td><td lang="fr">[ʁ] rue</td></tr>
+					<tr><th scope="row">s [s]</th><td>[s] so</td><td lang="fr">[s] souvent</td></tr>
+					<tr><th scope="row">t [t]</th><td>[t] stop</td><td lang="fr">[t] terre</td></tr>
+					<tr><th scope="row">v [v]</th><td>[v] very</td><td lang="fr">[v] vrai</td></tr>
+					<tr><th scope="row">w [w]</th><td>[w] water</td><td lang="fr">[w] oui</td></tr>
+					<tr><th scope="row">i as [j]</th><td>[j] you</td><td lang="fr">[j] voyou</td></tr>
+				</tbody>
+				<tbody>
+					<tr><th colspan="3" scope="rowgroup">Short vowels</th></tr>
+					<tr><th scope="row">a [a]</th><td>[æ] cat</td><td lang="fr">[a] chat</td></tr>
+					<tr><th scope="row">e [e]</th><td>[ɛ] pen</td><td lang="fr">[ɛ] personne</td></tr>
+					<tr><th scope="row">i [i]</th><td>[ɪ] sit</td><td lang="fr">[i] petit</td></tr>
+					<tr><th scope="row">o [o]</th><td>[ɒ] got</td><td lang="fr">[ɔ] pomme</td></tr>
+					<tr><th scope="row">u [u]</th><td>[ʊ] bull</td><td lang="fr">[u] vous</td></tr>
+				</tbody>
+				<tbody>
+					<tr><th colspan="3" scope="rowgroup">Long vowels</th></tr>
+					<tr><th scope="row">a [aː]</th><td>[ɑː] father</td><td lang="fr">[aː] chat</td></tr>
+					<tr><th scope="row">e [eː]</th><td>[eː] start of <em>day</em>, held steady</td><td lang="fr">[eː] allez</td></tr>
+					<tr><th scope="row">i [iː]</th><td>[iː] sweep</td><td lang="fr">[iː] vie</td></tr>
+					<tr><th scope="row">o [oː]</th><td>[ɔː] more (non-rhotic)</td><td lang="fr">[oː] beau</td></tr>
+					<tr><th scope="row">u [uː]</th><td>[uː] pool</td><td lang="fr">[uː] vous</td></tr>
+				</tbody>
+				<tbody>
+					<tr><th colspan="3" scope="rowgroup">Diphthongs</th></tr>
+					<tr><th scope="row">ai [aːj]</th><td>[aɪ] try</td><td lang="fr">[aːj] paille</td></tr>
+					<tr><th scope="row">ei [eːj]</th><td>[eɪ] day</td><td lang="fr">[eːj] é + [j]</td></tr>
+					<tr><th scope="row">oi [oːj]</th><td>[ɔɪ] boy</td><td lang="fr">[oːj] eau + [j]</td></tr>
+					<tr><th scope="row">ui [uːj]</th><td>[uːj] oo + the y in <em>yes</em></td><td lang="fr">[uːj] ou + [j]</td></tr>
+				</tbody>
+				</table>
+				<footer>
+					<h3>Sources from Modern Gaulish</h3>
+					<a href="https://moderngaulish.org/orthography-phonology-sound-changes">Orthography and phonology</a> ·
+					<a href="https://moderngaulish.org/personal-possessive-pronouns-the-article">Pronouns</a> ·
+					<a href="https://moderngaulish.org/verbs">Verbs</a> ·
+					<a href="https://moderngaulish.org/word-formation">Word formation</a>
+				</footer>
+			</article>
+		</main>
 	</body>
-</html>
+				</html>
