@@ -4,8 +4,8 @@ a:hover { color: var(--indigo); }
 .page-subtitle a { text-decoration: none; }
 .converter { max-width: 540px; margin: auto; }
 label, output { display: block; }
-label, h2, h3 { font-family: var(--serif-display); font-weight: 500; }
-label, h2, i, th[scope="row"] { color: var(--indigo); }
+label, summary, h3 { font-family: var(--serif-display); font-weight: 500; }
+label, summary, i, th[scope="row"] { color: var(--indigo); }
 #galatac-text {
   display: block;
   width: 100%;
@@ -24,7 +24,7 @@ input { accent-color: var(--coral); }
 #o-options, footer { font-size: .95rem; color: var(--ink-soft); }
 select { cursor: pointer; }
 #o-options label { cursor: pointer; }
-#readings, article, footer { margin-top: 2rem; border-top: 1px solid var(--rule-strong); }
+#readings, details:first-of-type, footer { margin-top: 2rem; border-top: 1px solid var(--rule-strong); }
 #readings label, h3, th[scope="rowgroup"] {
   font: 400 .75rem/1.6 var(--mono);
   text-transform: uppercase;
@@ -33,33 +33,24 @@ select { cursor: pointer; }
   padding-top: 1.2rem;
 }
 output { white-space: pre-wrap; overflow-wrap: anywhere; }
-#ipa-gl { color: var(--indigo); font-size: 1.4rem; }
-.reader {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin-top: .75rem;
-  font-size: 1rem;
-}
-.reader select, #reader-link {
+#ipa-reading { color: var(--indigo); font-size: 1.4rem; }
+#ipa-mode {
+  display: block;
+  margin: .4rem 0 .6rem;
   font: inherit;
+  font-size: 1rem;
   padding: .55rem .8rem;
   border-radius: 2px;
   max-width: 100%;
-}
-.reader select {
   color: var(--ink);
   background: var(--paper-warm);
   border: 1px solid var(--rule-strong);
 }
-#reader-link {
-  text-decoration: none;
-  background: var(--indigo);
-  color: var(--paper);
-}
-#reader-link:hover { background: var(--coral); }
-#reader-note { color: var(--ink-soft); }
-h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
+#ipa-hint { color: var(--ink-soft); }
+details { border-bottom: 1px solid var(--rule-strong); }
+details[open] { padding-bottom: 1rem; }
+summary { cursor: pointer; font-size: 1.25rem; padding: .85rem 0; }
+summary:hover, summary::marker { color: var(--coral); }
 h3 { margin: .5rem 0; }
 p, ul { margin: .7rem 0; }
 ul { padding-left: 1.2em; }

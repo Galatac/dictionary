@@ -1,14 +1,14 @@
 (() => {
   const vowels = {
-    // Welsh voice cues for IPA Reader only.
-    cy: {a:['a','ɑː'], e:['ɛ','eː'], i:['ɪ','iː'], o:['ɔ','oː'], u:['ʊ','uː']},
     // General Australian cues, with the backed vowel of pool before l.
     en: {a:['æ','ɐː'], e:['e','eː'], i:['ɪ','iː'], o:['ɔ','oː'], u:['ʊ','uː']},
     fr: {a:['a','aː'], e:['ɛ','eː'], i:['i','iː'], o:['ɔ','oː'], u:['u','uː']},
     gl: {a:['a','aː'], e:['e','eː'], i:['i','iː'], o:['o','oː'], u:['u','uː']}
   };
+  // Spanish has the same five vowel qualities. Keep Galatac length and stress.
+  vowels.es = vowels.gl;
   const diphthongs = {
-    cy: {ai:'ai',ei:'ɛi',oi:'ɔi',ui:'ʊi'},
+    es: {ai:'aːi̯',ei:'eːi̯',oi:'oːi̯',ui:'uːi̯'},
     en: {ai:'ɑe',ei:'æɪ',oi:'oɪ',ui:'uːj'},
     fr: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'},
     gl: {ai:'aːj',ei:'eːj',oi:'oːj',ui:'uːj'}
@@ -16,8 +16,8 @@
   const shortWords = new Set(['mi','ti','si','ni','swi','ma','o','u']);
   // Exceptional vowel sequences and lexical stress overrides.
   const possessives = {
-    io:['iː','.','oː'], sio:['s','iː','.','oː'],
-    isie:['i','.','s','i','.','ˈ','eː']
+    io:['iː','oː'], sio:['s','iː','oː'],
+    isie:['i','s','i','ˈ','eː']
   };
 
   const base = s => s.normalize('NFD').replace(/\u0302/g,'');
@@ -66,10 +66,9 @@
     return null;
   }
 
-  function transcribe(word, mode, form='auto', syllabify=false) {
+  function transcribe(word, mode, form='auto') {
     const lexical = (word==='o' && form==='possessive-o') ? ['oː'] : Object.hasOwn(possessives, word) && possessives[word];
     if (lexical) return lexical.map(x=>{
-      if (x === '.' && !syllabify) return '';
       const v=x[0];
       return vowels[mode][v] && /^[aeiou]ː?$/.test(x) ? vowels[mode][v][x.endsWith('ː')?1:0] : x;
     }).join('');
@@ -87,8 +86,7 @@
     const consonants={c:'k',ng:'ŋ',g:'ɡ',gw:'ɡw',r:mode==='en'?'ɹ':mode==='fr'?'ʁ':'r'};
     let n=0;
     return t.map((x,i)=>{
-      const boundary = syllabify && i > 0 && starts.includes(i) ? '.' : '';
-      const prefix = boundary + (nuclei.length > 1 && i === starts[stress] ? 'ˈ' : '');
+      const prefix = nuclei.length > 1 && i === starts[stress] ? 'ˈ' : '';
       if(!x.v) return prefix+(consonants[x.s] || x.s);
       const k=n++;
       const adjacent=t[i+1]?.v===true;
@@ -102,20 +100,9 @@
   const input = document.getElementById('galatac-text');
   const oOptions = document.getElementById('o-options');
   const his = document.getElementById('possessive-o');
-  const readerMode = document.getElementById('reader-mode');
-  const readerLink = document.getElementById('reader-link');
-
-  function updateReader(words, forms) {
-    if (!words.length) {
-      readerLink.removeAttribute('href');
-      return;
-    }
-    const text = words.map(({0: word, index}) => {
-      const ipa = transcribe(word, readerMode.value, forms.get(index), true);
-      return '/' + ipa + '/';
-    }).join(' ');
-    readerLink.href = 'https://ipa-reader.com/?text=' + encodeURIComponent(text) + '&voice=Gwyneth';
-  }
+  const ipaMode = document.getElementById('ipa-mode');
+  const ipaReading = document.getElementById('ipa-reading');
+  const ipaHint = document.getElementById('ipa-hint');
 
   function update() {
     const raw = input.value.normalize('NFC').trim().toLowerCase();
@@ -137,16 +124,18 @@
     if (needsLookup && !started) loadHeadwords();
     document.getElementById('lookup-status').textContent = needsLookup ? lookupStatus : '';
     document.getElementById('readings').hidden = !words.length;
-    updateReader(words, forms);
-    for (const mode of ['gl', 'en', 'fr']) {
-      const reading = raw.replace(/[a-zâêîôû]+/g, (word, index) => {
-        return transcribe(word, mode, forms.get(index));
-      });
-      document.getElementById('ipa-' + mode).textContent = words.length ? '[' + reading + ']' : '';
-    }
+    const mode = ipaMode.value;
+    const reading = raw.replace(/[a-zâêîôû]+/g, (word, index) =>
+      transcribe(word, mode, forms.get(index))
+    );
+    ipaReading.textContent = words.length ? '[' + reading + ']' : '';
+    ipaHint.hidden = mode === 'gl';
+    ipaHint.textContent = mode === 'es'
+      ? 'Use Spanish vowels and the trill in perro. Hold vowels marked ː and glide into i̯ in the same syllable.'
+      : 'Approximation for ' + ipaMode.selectedOptions[0].textContent + ' speakers.';
   }
   input.addEventListener('input', update);
   his.addEventListener('change', update);
-  readerMode.addEventListener('change', update);
+  ipaMode.addEventListener('change', update);
   update();
 })();
