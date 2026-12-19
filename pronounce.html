@@ -16,7 +16,7 @@
 		<link rel="stylesheet" href="css/pronounce.css?v=f648b10c42">
 		<script defer src="js/dictionary-source.js"></script>
 		<script defer src="js/dictionary-loader.js"></script>
-		<script defer src="js/pronounce.js?v=f64a68d6b4"></script>
+		<script defer src="js/pronounce.js?v=6308196e5e"></script>
 	</head>
 	<body>
 		<header>
@@ -37,6 +37,7 @@
 					<label for="ipa-mode">IPA transcription</label>
 					<select id="ipa-mode">
 						<option value="gl">Galatac (official)</option>
+						<option value="gl-fricative">Galatac (official, lenited)</option>
 						<option value="en">English (Australian)</option>
 						<option value="fr">French</option>
 						<option value="es">Spanish</option>
@@ -76,6 +77,11 @@
 			<details>
 				<summary>Pronunciation guide</summary>
 				<p>The Galatac column gives the target IPA. The comparisons use Australian English (Eng.) and French (Fr.).</p>
+				<h3>Optional fricatives</h3>
+				<p>Both Galatac readings use the same spelling, stress and vowel length. In the second reading, let air flow through the consonant. Say <i>c</i> as [x] like the <i>ch</i> in Scottish <em>loch</em>, <i>t</i> as [θ] like the <i>th</i> in <em>thin</em>, <i>b</i> as [v] and <i>g</i> as [ɣ], the voiced counterpart of [x].</p>
+				<p>The converter applies this between vowels, as in <i>catu</i> [ˈkaːtu] → [ˈkaːθu], and in word-internal consonant clusters, as in <i>antu</i> [ˈantu] → [ˈanθu]. These patterns draw on <a href="https://www.academia.edu/124853360/Irish_and_Modern_Gaulish_Some_Convergent_Evolution">Irish and Modern Gaulish: Some Convergent Evolution</a>.</p>
+				<p>This guide extends the option to the last consonant of an unstressed final syllable. For example, <i>Galatac</i> [ɡaˈlatak] becomes [ɡaˈlaθax]. The combinations <i>ng</i> and <i>gw</i> stay intact.</p>
+				<h3>Default reading</h3>
 				<p><i>C</i> and <i>g</i> stay hard. Pronounce <i>ng</i> as one sound [ŋ], as in <i>king</i>. Aim for a rolled <i>r</i> [r].</p>
 				<p>Before a vowel, initial <i>i</i> sounds like the <i>y</i> in <i>yes</i>, as in <i>iar</i> [jar] “chicken”. The same glide occurs between vowels in <i>caraiat</i> [kaˈraːjat] “lover”. Between a consonant and a vowel, consonantal <i>u</i> is written <i>w</i>, as in <i>agu</i> → <i>agwi</i>.</p>
 				<table>

@@ -66,7 +66,11 @@
     return null;
   }
 
+  const fricatives = {c:'x', t:'θ', b:'v', d:'ð', g:'ɣ'};
+
   function transcribe(word, mode, form='auto') {
+    const soften = mode === 'gl-fricative';
+    if (soften) mode = 'gl';
     const lexical = (word==='o' && form==='possessive-o') ? ['oː'] : Object.hasOwn(possessives, word) && possessives[word];
     if (lexical) return lexical.map(x=>{
       const v=x[0];
@@ -87,12 +91,19 @@
     let n=0;
     return t.map((x,i)=>{
       const prefix = nuclei.length > 1 && i === starts[stress] ? 'ˈ' : '';
-      if(!x.v) return prefix+(consonants[x.s] || x.s);
+      if (!x.v) {
+        // Only a single stop between vowels or after a vowel at word end.
+        // Adjacent consonants (including geminates) block lenition.
+        if (soften && fricatives[x.s] && t[i-1]?.v && (t[i+1]?.v || i === t.length-1)) {
+          return prefix + fricatives[x.s];
+        }
+        return prefix + (consonants[x.s] || x.s);
+      }
       const k=n++;
       const adjacent=t[i+1]?.v===true;
       const regularLength = adjacent || (open[k] && (k === nuclei.length - 1 || open[k + 1]));
       const long = x.marked || (k === stress && !shortWords.has(word) &&
-        (future || word === 'caraiat' || regularLength));
+        (future || word === 'caraiat' || word === 'galatac' || regularLength));
       return prefix+(x.d?diphthongs[mode][x.s]:vowels[mode][x.s][long?1:0]);
     }).join('');
   }
@@ -130,6 +141,10 @@
     );
     ipaReading.textContent = words.length ? '[' + reading + ']' : '';
     ipaHint.hidden = mode === 'gl';
+    if (mode === 'gl-fricative') {
+      ipaHint.textContent = 'Single stops between vowels or directly after a vowel at word end can soften to c [x], t [θ], b [v], d [ð] and g [ɣ].';
+      return;
+    }
     ipaHint.textContent = mode === 'es'
       ? 'Use Spanish vowels and the trill in perro. Hold vowels marked ː and glide into i̯ in the same syllable.'
       : 'Approximation for ' + ipaMode.selectedOptions[0].textContent + ' speakers.';
